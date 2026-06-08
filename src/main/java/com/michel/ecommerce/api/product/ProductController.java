@@ -4,6 +4,7 @@ import com.michel.ecommerce.application.dto.CreateProductCommand;
 import com.michel.ecommerce.application.usecase.product.CreateProductUseCase;
 import com.michel.ecommerce.application.usecase.product.GetProductByIdUseCase;
 import com.michel.ecommerce.domain.model.Product;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,7 +32,9 @@ public class ProductController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Product createProduct(
-            @RequestBody CreateProductRequest createProductRequest) {
+            @Valid
+            @RequestBody
+            CreateProductRequest createProductRequest) {
 
         return createProductUseCase.execute(
                 new CreateProductCommand(
