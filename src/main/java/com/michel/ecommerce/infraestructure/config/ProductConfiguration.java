@@ -2,6 +2,8 @@ package com.michel.ecommerce.infraestructure.config;
 
 import com.michel.ecommerce.application.usecase.product.CreateProductUseCase;
 import com.michel.ecommerce.application.usecase.product.CreateProductUseCaseImpl;
+import com.michel.ecommerce.application.usecase.product.GetProductByIdUseCase;
+import com.michel.ecommerce.application.usecase.product.GetProductByIdUseCaseImpl;
 import com.michel.ecommerce.domain.repository.ProductRepository;
 import com.michel.ecommerce.infraestructure.persistence.product.JpaProductRepository;
 import com.michel.ecommerce.infraestructure.persistence.product.ProductRepositoryAdapter;
@@ -19,6 +21,11 @@ public class ProductConfiguration {
     @Bean
     public CreateProductUseCase createProductUseCase(ProductRepository productRepository) {
         return new CreateProductUseCaseImpl(productRepository);
+    }
+
+    @Bean
+    public GetProductByIdUseCase getProductByIdUseCase(ProductRepository repository) {
+        return new GetProductByIdUseCaseImpl(repository);
     }
 
 }
